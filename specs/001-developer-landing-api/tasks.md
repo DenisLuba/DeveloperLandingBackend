@@ -27,19 +27,19 @@
 
 **Purpose**: Create the .NET 8 layered solution without collapsing architecture into one project.
 
-- [ ] T001 Create `DeveloperLandingBackend.sln` with .NET 8 solution metadata; Acceptance: solution opens with no missing project references.
-- [ ] T002 Create ASP.NET Core Web API Controllers project in `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: project targets `net8.0` and is not a Minimal API-only setup.
-- [ ] T003 Create class library project in `src/DeveloperLandingBackend.Application/DeveloperLandingBackend.Application.csproj`; Acceptance: project targets `net8.0`.
-- [ ] T004 Create class library project in `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: project targets `net8.0`.
-- [ ] T005 Create class library project in `src/DeveloperLandingBackend.Domain/DeveloperLandingBackend.Domain.csproj`; Acceptance: project targets `net8.0`.
-- [ ] T006 Create xUnit test project in `tests/DeveloperLandingBackend.Tests/DeveloperLandingBackend.Tests.csproj`; Acceptance: project targets `net8.0` and references xUnit packages.
-- [ ] T007 Add all projects to `DeveloperLandingBackend.sln`; Acceptance: `dotnet sln DeveloperLandingBackend.sln list` shows all five projects.
-- [ ] T008 Configure project references in `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: Api references Application and Infrastructure only.
-- [ ] T009 Configure project references in `src/DeveloperLandingBackend.Application/DeveloperLandingBackend.Application.csproj`; Acceptance: Application references Domain only.
-- [ ] T010 Configure project references in `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: Infrastructure references Application and Domain only.
-- [ ] T011 Configure project references in `tests/DeveloperLandingBackend.Tests/DeveloperLandingBackend.Tests.csproj`; Acceptance: Tests reference Api, Application, Infrastructure, and Domain.
-- [ ] T012 Add NuGet dependencies to `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: includes FluentValidation ASP.NET Core integration, Serilog ASP.NET Core, Serilog file sink, and Swagger/OpenAPI packages.
-- [ ] T013 Add NuGet dependencies to `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: includes dependencies needed for SMTP, configuration binding, and resilient HttpClient usage without adding secrets.
+- [X] T001 Create `DeveloperLandingBackend.sln` with .NET 8 solution metadata; Acceptance: solution opens with no missing project references.
+- [X] T002 Create ASP.NET Core Web API Controllers project in `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: project targets `net8.0` and is not a Minimal API-only setup.
+- [X] T003 Create class library project in `src/DeveloperLandingBackend.Application/DeveloperLandingBackend.Application.csproj`; Acceptance: project targets `net8.0`.
+- [X] T004 Create class library project in `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: project targets `net8.0`.
+- [X] T005 Create class library project in `src/DeveloperLandingBackend.Domain/DeveloperLandingBackend.Domain.csproj`; Acceptance: project targets `net8.0`.
+- [X] T006 Create xUnit test project in `tests/DeveloperLandingBackend.Tests/DeveloperLandingBackend.Tests.csproj`; Acceptance: project targets `net8.0` and references xUnit packages.
+- [X] T007 Add all projects to `DeveloperLandingBackend.sln`; Acceptance: `dotnet sln DeveloperLandingBackend.sln list` shows all five projects.
+- [X] T008 Configure project references in `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: Api references Application and Infrastructure only.
+- [X] T009 Configure project references in `src/DeveloperLandingBackend.Application/DeveloperLandingBackend.Application.csproj`; Acceptance: Application references Domain only.
+- [X] T010 Configure project references in `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: Infrastructure references Application and Domain only.
+- [X] T011 Configure project references in `tests/DeveloperLandingBackend.Tests/DeveloperLandingBackend.Tests.csproj`; Acceptance: Tests reference Api, Application, Infrastructure, and Domain.
+- [X] T012 Add NuGet dependencies to `src/DeveloperLandingBackend.Api/DeveloperLandingBackend.Api.csproj`; Acceptance: includes FluentValidation ASP.NET Core integration, Serilog ASP.NET Core, Serilog file sink, and Swagger/OpenAPI packages.
+- [X] T013 Add NuGet dependencies to `src/DeveloperLandingBackend.Infrastructure/DeveloperLandingBackend.Infrastructure.csproj`; Acceptance: includes dependencies needed for SMTP, configuration binding, and resilient HttpClient usage without adding secrets.
 
 ---
 
@@ -49,39 +49,39 @@
 
 **Critical**: No user story work can begin until this phase is complete.
 
-- [ ] T014 Create domain enum `RequestClassification` in `src/DeveloperLandingBackend.Domain/Contacts/RequestClassification.cs`; Acceptance: values are `job_offer`, `project_request`, `question`, `spam`, and `other`.
-- [ ] T015 Create domain enum `Sentiment` in `src/DeveloperLandingBackend.Domain/Contacts/Sentiment.cs`; Acceptance: values are `positive`, `neutral`, and `negative`.
-- [ ] T016 Create domain enum `AiProviderStatus` in `src/DeveloperLandingBackend.Domain/Contacts/AiProviderStatus.cs`; Acceptance: values cover completed, not configured, timeout, provider error, parse error, and quota error.
-- [ ] T017 Create domain enum `EmailDeliveryStatus` in `src/DeveloperLandingBackend.Domain/Contacts/EmailDeliveryStatus.cs`; Acceptance: values cover sent, configuration missing, SMTP error, and unexpected error.
-- [ ] T018 Create domain model `ContactRequest` in `src/DeveloperLandingBackend.Domain/Contacts/ContactRequest.cs`; Acceptance: contains name, phone, email, comment, received UTC timestamp, and request identity.
-- [ ] T019 Create domain model `AiAnalysisResult` in `src/DeveloperLandingBackend.Domain/Contacts/AiAnalysisResult.cs`; Acceptance: contains classification, sentiment, draft response, fallback flag, and provider status.
-- [ ] T020 Create domain model `EmailDeliveryResult` in `src/DeveloperLandingBackend.Domain/Contacts/EmailDeliveryResult.cs`; Acceptance: contains success flag, status, optional message id, and safe error category.
-- [ ] T021 Create domain model `RateLimitRecord` in `src/DeveloperLandingBackend.Domain/RateLimiting/RateLimitRecord.cs`; Acceptance: contains identity, attempts, and optional last rejected timestamp.
-- [ ] T022 Create domain model `MetricsSnapshot` in `src/DeveloperLandingBackend.Domain/Metrics/MetricsSnapshot.cs`; Acceptance: contains accepted, validation failure, rate-limited, AI fallback, email, classification, sentiment, and last updated counters.
-- [ ] T023 Create application abstractions in `src/DeveloperLandingBackend.Application/Abstractions/IContactService.cs`; Acceptance: defines a single contact workflow entry point and exposes no infrastructure types.
-- [ ] T024 [P] Create application abstraction `IRateLimitService` in `src/DeveloperLandingBackend.Application/Abstractions/IRateLimitService.cs`; Acceptance: supports allow/reject decisions by request identity.
-- [ ] T025 [P] Create application abstraction `IMetricsService` in `src/DeveloperLandingBackend.Application/Abstractions/IMetricsService.cs`; Acceptance: supports validation failure, rate-limit, accepted, AI fallback, email, and snapshot operations.
-- [ ] T026 [P] Create application abstraction `IAiAnalysisService` in `src/DeveloperLandingBackend.Application/Abstractions/IAiAnalysisService.cs`; Acceptance: analyzes a contact request and always returns `AiAnalysisResult`.
-- [ ] T027 [P] Create application abstraction `IEmailService` in `src/DeveloperLandingBackend.Application/Abstractions/IEmailService.cs`; Acceptance: sends contact notification and returns `EmailDeliveryResult`.
-- [ ] T028 [P] Create application abstraction `IMetricsRepository` in `src/DeveloperLandingBackend.Application/Abstractions/IMetricsRepository.cs`; Acceptance: loads and saves `MetricsSnapshot`.
-- [ ] T029 [P] Create application abstraction `IRateLimitRepository` in `src/DeveloperLandingBackend.Application/Abstractions/IRateLimitRepository.cs`; Acceptance: loads and saves `RateLimitRecord` collections.
-- [ ] T030 Create DTO `ErrorResponseDto` in `src/DeveloperLandingBackend.Application/Common/Dtos/ErrorResponseDto.cs`; Acceptance: matches `contracts/openapi.yaml` safe error response shape.
-- [ ] T031 Create DTO `ValidationProblemResponseDto` in `src/DeveloperLandingBackend.Application/Common/Dtos/ValidationProblemResponseDto.cs`; Acceptance: returns message and field-level error dictionary.
-- [ ] T032 Create options `CorsOptions` in `src/DeveloperLandingBackend.Api/Options/CorsOptions.cs`; Acceptance: binds `Cors:AllowedOrigins` from configuration.
-- [ ] T033 Create options `StorageOptions` in `src/DeveloperLandingBackend.Api/Options/StorageOptions.cs`; Acceptance: binds metrics and rate-limit file paths.
-- [ ] T034 Create options `RateLimitOptions` in `src/DeveloperLandingBackend.Api/Options/RateLimitOptions.cs`; Acceptance: binds window minutes and max requests.
-- [ ] T035 Create options `EmailOptions` in `src/DeveloperLandingBackend.Api/Options/EmailOptions.cs`; Acceptance: binds SMTP host, port, from, to, username, and password without hard-coded secrets.
-- [ ] T036 Create options `OpenAiOptions` in `src/DeveloperLandingBackend.Api/Options/OpenAiOptions.cs`; Acceptance: binds API key, model, endpoint, and timeout without hard-coded secrets.
-- [ ] T037 Configure non-secret defaults in `src/DeveloperLandingBackend.Api/appsettings.json`; Acceptance: includes CORS, storage paths, rate-limit defaults, Serilog file path `logs/app.log`, email placeholders, and OpenAI placeholders with no secrets.
-- [ ] T038 Configure development overrides in `src/DeveloperLandingBackend.Api/appsettings.Development.json`; Acceptance: includes local storage paths and local CORS origins with no secrets.
-- [ ] T039 Create environment variable sample in `.env.example`; Acceptance: documents all required SMTP, OpenAI, CORS, storage, and rate-limit variables with placeholder values only.
-- [ ] T040 Configure Serilog request logging in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: writes structured logs to `logs/app.log`.
-- [ ] T041 Configure Swagger/OpenAPI in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: `/swagger` is available in development and includes controller endpoints.
-- [ ] T042 Configure CORS policy from configuration in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: allowed origins come from configuration and no allow-all policy is used by default.
-- [ ] T043 Configure FluentValidation registration in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: validators from Application are registered for API requests.
-- [ ] T044 Create global exception middleware in `src/DeveloperLandingBackend.Api/Middleware/GlobalExceptionMiddleware.cs`; Acceptance: logs unexpected exceptions and returns safe `ErrorResponseDto`.
-- [ ] T045 Register `GlobalExceptionMiddleware` in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: middleware is registered before controllers/endpoints and returns safe `ErrorResponseDto` for unhandled exceptions.
-- [ ] T046 Register layered services in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: Program registers Application and Infrastructure dependencies without business logic.
+- [X] T014 Create domain enum `RequestClassification` in `src/DeveloperLandingBackend.Domain/Contacts/RequestClassification.cs`; Acceptance: values are `job_offer`, `project_request`, `question`, `spam`, and `other`.
+- [X] T015 Create domain enum `Sentiment` in `src/DeveloperLandingBackend.Domain/Contacts/Sentiment.cs`; Acceptance: values are `positive`, `neutral`, and `negative`.
+- [X] T016 Create domain enum `AiProviderStatus` in `src/DeveloperLandingBackend.Domain/Contacts/AiProviderStatus.cs`; Acceptance: values cover completed, not configured, timeout, provider error, parse error, and quota error.
+- [X] T017 Create domain enum `EmailDeliveryStatus` in `src/DeveloperLandingBackend.Domain/Contacts/EmailDeliveryStatus.cs`; Acceptance: values cover sent, configuration missing, SMTP error, and unexpected error.
+- [X] T018 Create domain model `ContactRequest` in `src/DeveloperLandingBackend.Domain/Contacts/ContactRequest.cs`; Acceptance: contains name, phone, email, comment, received UTC timestamp, and request identity.
+- [X] T019 Create domain model `AiAnalysisResult` in `src/DeveloperLandingBackend.Domain/Contacts/AiAnalysisResult.cs`; Acceptance: contains classification, sentiment, draft response, fallback flag, and provider status.
+- [X] T020 Create domain model `EmailDeliveryResult` in `src/DeveloperLandingBackend.Domain/Contacts/EmailDeliveryResult.cs`; Acceptance: contains success flag, status, optional message id, and safe error category.
+- [X] T021 Create domain model `RateLimitRecord` in `src/DeveloperLandingBackend.Domain/RateLimiting/RateLimitRecord.cs`; Acceptance: contains identity, attempts, and optional last rejected timestamp.
+- [X] T022 Create domain model `MetricsSnapshot` in `src/DeveloperLandingBackend.Domain/Metrics/MetricsSnapshot.cs`; Acceptance: contains accepted, validation failure, rate-limited, AI fallback, email, classification, sentiment, and last updated counters.
+- [X] T023 Create application abstractions in `src/DeveloperLandingBackend.Application/Abstractions/IContactService.cs`; Acceptance: defines a single contact workflow entry point and exposes no infrastructure types.
+- [X] T024 [P] Create application abstraction `IRateLimitService` in `src/DeveloperLandingBackend.Application/Abstractions/IRateLimitService.cs`; Acceptance: supports allow/reject decisions by request identity.
+- [X] T025 [P] Create application abstraction `IMetricsService` in `src/DeveloperLandingBackend.Application/Abstractions/IMetricsService.cs`; Acceptance: supports validation failure, rate-limit, accepted, AI fallback, email, and snapshot operations.
+- [X] T026 [P] Create application abstraction `IAiAnalysisService` in `src/DeveloperLandingBackend.Application/Abstractions/IAiAnalysisService.cs`; Acceptance: analyzes a contact request and always returns `AiAnalysisResult`.
+- [X] T027 [P] Create application abstraction `IEmailService` in `src/DeveloperLandingBackend.Application/Abstractions/IEmailService.cs`; Acceptance: sends contact notification and returns `EmailDeliveryResult`.
+- [X] T028 [P] Create application abstraction `IMetricsRepository` in `src/DeveloperLandingBackend.Application/Abstractions/IMetricsRepository.cs`; Acceptance: loads and saves `MetricsSnapshot`.
+- [X] T029 [P] Create application abstraction `IRateLimitRepository` in `src/DeveloperLandingBackend.Application/Abstractions/IRateLimitRepository.cs`; Acceptance: loads and saves `RateLimitRecord` collections.
+- [X] T030 Create DTO `ErrorResponseDto` in `src/DeveloperLandingBackend.Application/Common/Dtos/ErrorResponseDto.cs`; Acceptance: matches `contracts/openapi.yaml` safe error response shape.
+- [X] T031 Create DTO `ValidationProblemResponseDto` in `src/DeveloperLandingBackend.Application/Common/Dtos/ValidationProblemResponseDto.cs`; Acceptance: returns message and field-level error dictionary.
+- [X] T032 Create options `CorsOptions` in `src/DeveloperLandingBackend.Api/Options/CorsOptions.cs`; Acceptance: binds `Cors:AllowedOrigins` from configuration.
+- [X] T033 Create options `StorageOptions` in `src/DeveloperLandingBackend.Api/Options/StorageOptions.cs`; Acceptance: binds metrics and rate-limit file paths.
+- [X] T034 Create options `RateLimitOptions` in `src/DeveloperLandingBackend.Api/Options/RateLimitOptions.cs`; Acceptance: binds window minutes and max requests.
+- [X] T035 Create options `EmailOptions` in `src/DeveloperLandingBackend.Api/Options/EmailOptions.cs`; Acceptance: binds SMTP host, port, from, to, username, and password without hard-coded secrets.
+- [X] T036 Create options `OpenAiOptions` in `src/DeveloperLandingBackend.Api/Options/OpenAiOptions.cs`; Acceptance: binds API key, model, endpoint, and timeout without hard-coded secrets.
+- [X] T037 Configure non-secret defaults in `src/DeveloperLandingBackend.Api/appsettings.json`; Acceptance: includes CORS, storage paths, rate-limit defaults, Serilog file path `logs/app.log`, email placeholders, and OpenAI placeholders with no secrets.
+- [X] T038 Configure development overrides in `src/DeveloperLandingBackend.Api/appsettings.Development.json`; Acceptance: includes local storage paths and local CORS origins with no secrets.
+- [X] T039 Create environment variable sample in `.env.example`; Acceptance: documents all required SMTP, OpenAI, CORS, storage, and rate-limit variables with placeholder values only.
+- [X] T040 Configure Serilog request logging in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: writes structured logs to `logs/app.log`.
+- [X] T041 Configure Swagger/OpenAPI in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: `/swagger` is available in development and includes controller endpoints.
+- [X] T042 Configure CORS policy from configuration in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: allowed origins come from configuration and no allow-all policy is used by default.
+- [X] T043 Configure FluentValidation registration in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: validators from Application are registered for API requests.
+- [X] T044 Create global exception middleware in `src/DeveloperLandingBackend.Api/Middleware/GlobalExceptionMiddleware.cs`; Acceptance: logs unexpected exceptions and returns safe `ErrorResponseDto`.
+- [X] T045 Register `GlobalExceptionMiddleware` in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: middleware is registered before controllers/endpoints and returns safe `ErrorResponseDto` for unhandled exceptions.
+- [X] T046 Register layered services in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: Program registers Application and Infrastructure dependencies without business logic.
 
 ---
 
@@ -93,30 +93,30 @@
 
 ### Tests for User Story 1
 
-- [ ] T047 [P] [US1] Create validation tests in `tests/DeveloperLandingBackend.Tests/ContactRequestValidatorTests.cs`; Acceptance: covers required fields, name length, email format, phone format, and comment length.
-- [ ] T048 [P] [US1] Create rate-limit tests in `tests/DeveloperLandingBackend.Tests/RateLimitServiceTests.cs`; Acceptance: covers allowed request, rejected request, and window reset.
-- [ ] T049 [P] [US1] Create contact workflow tests in `tests/DeveloperLandingBackend.Tests/ContactServiceTests.cs`; Acceptance: verifies order validation, rate limit, AI analysis, email sending, metrics update, response.
+- [X] T047 [P] [US1] Create validation tests in `tests/DeveloperLandingBackend.Tests/ContactRequestValidatorTests.cs`; Acceptance: covers required fields, name length, email format, phone format, and comment length.
+- [X] T048 [P] [US1] Create rate-limit tests in `tests/DeveloperLandingBackend.Tests/RateLimitServiceTests.cs`; Acceptance: covers allowed request, rejected request, and window reset.
+- [X] T049 [P] [US1] Create contact workflow tests in `tests/DeveloperLandingBackend.Tests/ContactServiceTests.cs`; Acceptance: verifies order validation, rate limit, AI analysis, email sending, metrics update, response.
 
 ### Implementation for User Story 1
 
-- [ ] T050 [P] [US1] Create request DTO `ContactRequestDto` in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactRequestDto.cs`; Acceptance: fields match `openapi.yaml` and no domain persistence model is exposed.
-- [ ] T051 [P] [US1] Create response DTO `ContactResponseDto` in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactResponseDto.cs`; Acceptance: contains accepted status, message, classification, sentiment, draft response, and AI fallback flag for successful email delivery only.
-- [ ] T052 [P] [US1] Create validation DTO mapping helpers in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactDtoMapper.cs`; Acceptance: maps `ContactRequestDto` to `ContactRequest` with received timestamp and request identity input.
-- [ ] T053 [US1] Implement FluentValidation rules in `src/DeveloperLandingBackend.Application/Contacts/Validators/ContactRequestDtoValidator.cs`; Acceptance: enforces name 2-100, valid phone, valid email, and comment 10-2000.
-- [ ] T054 [P] [US1] Implement file serialization helper in `src/DeveloperLandingBackend.Infrastructure/Serialization/JsonFileStore.cs`; Acceptance: uses `System.Text.Json`, initializes missing files, and handles empty/corrupt files safely.
-- [ ] T055 [US1] Implement file-based rate-limit repository in `src/DeveloperLandingBackend.Infrastructure/RateLimiting/FileRateLimitRepository.cs`; Acceptance: reads and writes `rate-limit.json` via configured path.
-- [ ] T056 [US1] Implement `RateLimitService` in `src/DeveloperLandingBackend.Application/Contacts/Services/RateLimitService.cs`; Acceptance: returns allowed/rejected decisions using configured window and max requests.
-- [ ] T057 [US1] Implement file-based metrics repository in `src/DeveloperLandingBackend.Infrastructure/Metrics/FileMetricsRepository.cs`; Acceptance: reads and writes aggregate `metrics.json` with no personal contact data.
-- [ ] T058 [US1] Implement `MetricsService` in `src/DeveloperLandingBackend.Application/Metrics/MetricsService.cs`; Acceptance: increments validation, rate-limit, accepted, AI fallback, email, classification, and sentiment counters.
-- [ ] T059 [US1] Implement SMTP `EmailService` in `src/DeveloperLandingBackend.Infrastructure/Email/SmtpEmailService.cs`; Acceptance: sends accepted contact data and AI result to configured recipient and returns safe success/failure result for `ContactService` to map email delivery failure to HTTP 500 `ErrorResponseDto`.
-- [ ] T060 [US1] Implement OpenAI prompt builder in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiPromptBuilder.cs`; Acceptance: prompt requests classification, sentiment, and short draft response using allowed enum values only.
-- [ ] T061 [US1] Implement OpenAI HttpClient integration in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: uses configured endpoint, model, API key, timeout, and parses provider result into `AiAnalysisResult`.
-- [ ] T062 [US1] Implement AI graceful fallback in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: missing config, timeout, provider error, quota error, and parse error return fallback `other`, `neutral`, generic draft, and `usedFallback=true`.
-- [ ] T063 [US1] Implement `ContactService` orchestration in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: preserves request flow validation -> rate limit -> AI analysis -> email sending -> metrics update -> response, maps email delivery failure to safe error result, and does not treat AI fallback as failure.
-- [ ] T064 [US1] Implement `ContactController` in `src/DeveloperLandingBackend.Api/Controllers/ContactController.cs`; Acceptance: controller only binds request, passes request identity to `IContactService`, maps success to HTTP 200, validation to HTTP 400, rate limit to HTTP 429, email delivery failure/unexpected errors to HTTP 500, and contains no business logic.
-- [ ] T065 [US1] Add Swagger annotations or response metadata for contact endpoint in `src/DeveloperLandingBackend.Api/Controllers/ContactController.cs`; Acceptance: documents 200 as contact accepted and email delivery succeeded, 400 validation failure, 429 rate limit exceeded, and 500 unexpected error or email delivery failure consistent with `contracts/openapi.yaml`.
-- [ ] T066 [US1] Register contact workflow dependencies in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: DI resolves controller, validator, services, repositories, HttpClient, and SMTP sender.
-- [ ] T067 [US1] Add request-flow logging events in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: logs validation failure, rate-limit rejection, AI fallback, email outcome, metrics update, and final response without secrets.
+- [X] T050 [P] [US1] Create request DTO `ContactRequestDto` in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactRequestDto.cs`; Acceptance: fields match `openapi.yaml` and no domain persistence model is exposed.
+- [X] T051 [P] [US1] Create response DTO `ContactResponseDto` in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactResponseDto.cs`; Acceptance: contains accepted status, message, classification, sentiment, draft response, and AI fallback flag for successful email delivery only.
+- [X] T052 [P] [US1] Create validation DTO mapping helpers in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactDtoMapper.cs`; Acceptance: maps `ContactRequestDto` to `ContactRequest` with received timestamp and request identity input.
+- [X] T053 [US1] Implement FluentValidation rules in `src/DeveloperLandingBackend.Application/Contacts/Validators/ContactRequestDtoValidator.cs`; Acceptance: enforces name 2-100, valid phone, valid email, and comment 10-2000.
+- [X] T054 [P] [US1] Implement file serialization helper in `src/DeveloperLandingBackend.Infrastructure/Serialization/JsonFileStore.cs`; Acceptance: uses `System.Text.Json`, initializes missing files, and handles empty/corrupt files safely.
+- [X] T055 [US1] Implement file-based rate-limit repository in `src/DeveloperLandingBackend.Infrastructure/RateLimiting/FileRateLimitRepository.cs`; Acceptance: reads and writes `rate-limit.json` via configured path.
+- [X] T056 [US1] Implement `RateLimitService` in `src/DeveloperLandingBackend.Application/Contacts/Services/RateLimitService.cs`; Acceptance: returns allowed/rejected decisions using configured window and max requests.
+- [X] T057 [US1] Implement file-based metrics repository in `src/DeveloperLandingBackend.Infrastructure/Metrics/FileMetricsRepository.cs`; Acceptance: reads and writes aggregate `metrics.json` with no personal contact data.
+- [X] T058 [US1] Implement `MetricsService` in `src/DeveloperLandingBackend.Application/Metrics/MetricsService.cs`; Acceptance: increments validation, rate-limit, accepted, AI fallback, email, classification, and sentiment counters.
+- [X] T059 [US1] Implement SMTP `EmailService` in `src/DeveloperLandingBackend.Infrastructure/Email/SmtpEmailService.cs`; Acceptance: sends accepted contact data and AI result to configured recipient and returns safe success/failure result for `ContactService` to map email delivery failure to HTTP 500 `ErrorResponseDto`.
+- [X] T060 [US1] Implement OpenAI prompt builder in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiPromptBuilder.cs`; Acceptance: prompt requests classification, sentiment, and short draft response using allowed enum values only.
+- [X] T061 [US1] Implement OpenAI HttpClient integration in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: uses configured endpoint, model, API key, timeout, and parses provider result into `AiAnalysisResult`.
+- [X] T062 [US1] Implement AI graceful fallback in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: missing config, timeout, provider error, quota error, and parse error return fallback `other`, `neutral`, generic draft, and `usedFallback=true`.
+- [X] T063 [US1] Implement `ContactService` orchestration in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: preserves request flow validation -> rate limit -> AI analysis -> email sending -> metrics update -> response, maps email delivery failure to safe error result, and does not treat AI fallback as failure.
+- [X] T064 [US1] Implement `ContactController` in `src/DeveloperLandingBackend.Api/Controllers/ContactController.cs`; Acceptance: controller only binds request, passes request identity to `IContactService`, maps success to HTTP 200, validation to HTTP 400, rate limit to HTTP 429, email delivery failure/unexpected errors to HTTP 500, and contains no business logic.
+- [X] T065 [US1] Add Swagger annotations or response metadata for contact endpoint in `src/DeveloperLandingBackend.Api/Controllers/ContactController.cs`; Acceptance: documents 200 as contact accepted and email delivery succeeded, 400 validation failure, 429 rate limit exceeded, and 500 unexpected error or email delivery failure consistent with `contracts/openapi.yaml`.
+- [X] T066 [US1] Register contact workflow dependencies in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: DI resolves controller, validator, services, repositories, HttpClient, and SMTP sender.
+- [X] T067 [US1] Add request-flow logging events in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: logs validation failure, rate-limit rejection, AI fallback, email outcome, metrics update, and final response without secrets.
 
 **Checkpoint**: US1 is complete when a valid `POST /api/contact` follows the required flow, invalid input stops before downstream processing, rate-limited input returns 429, and controllers contain no business logic.
 

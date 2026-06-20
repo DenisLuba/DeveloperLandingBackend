@@ -18,7 +18,7 @@ paths:
               $ref: '#/components/schemas/ContactRequestDto'
       responses:
         '200':
-          description: Contact request processed and email sent
+          description: Contact request accepted, AI analysis completed or fell back, and email sent
           content:
             application/json:
               schema:
@@ -36,7 +36,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
         '500':
-          description: Unexpected server error or delivery failure represented safely
+          description: Unexpected server error or email delivery failure represented safely
           content:
             application/json:
               schema:
@@ -99,7 +99,7 @@ components:
       properties:
         status:
           type: string
-          enum: [accepted, delivery_failed]
+          enum: [accepted]
         message:
           type: string
         classification:

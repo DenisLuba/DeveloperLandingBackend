@@ -9,7 +9,8 @@
 Build a backend-first .NET 8 ASP.NET Core Web API for a developer landing page contact
 workflow. The API accepts contact submissions, validates DTOs, applies rate limiting, runs
 OpenAI-based analysis with graceful fallback, sends SMTP email, updates file-backed metrics,
-and exposes health and metrics endpoints. The implementation follows layered architecture:
+and exposes health and metrics endpoints. Email delivery failure is returned as a safe HTTP
+500 error; AI fallback still allows contact processing. The implementation follows layered architecture:
 Controllers -> Application Services -> Infrastructure Repositories/Handlers.
 
 ## Technical Context

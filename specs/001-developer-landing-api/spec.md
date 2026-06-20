@@ -87,8 +87,8 @@ fallback AI result.
 - Comment shorter than 10 characters or longer than 2000 characters is rejected.
 - Spam-like contact content is accepted only when validation and rate limits pass, then
   classified as spam by analysis or fallback rules.
-- Email delivery fails after validation and analysis; the response clearly indicates the
-  contact request could not be delivered, and the failure is counted.
+- Email delivery fails after validation and analysis; the system returns a safe server error
+  response, counts the failure, and does not expose SMTP details.
 - Metrics storage is missing, empty, or unreadable; the system initializes or reports a safe
   metrics state without crashing.
 - Rate-limit storage is missing, empty, or unreadable; the system initializes or reports a
@@ -162,12 +162,14 @@ fallback AI result.
 
 - **Endpoint**: `POST /api/contact`
 - **Request DTO**: `ContactRequestDto` with `name`, `phone`, `email`, and `comment`
-- **Response DTO**: `ContactResponseDto` with processing status, request classification,
-  sentiment, draft response, AI fallback flag, and user-safe message
+- **Response DTO**: `ContactResponseDto` with accepted status, request classification,
+  sentiment, draft response, AI fallback flag, and user-safe message for successful email
+  delivery only; email delivery failure returns `ErrorResponseDto` with HTTP 500
 - **Validation**: Required fields; name 2-100 characters; valid phone format; valid email;
   comment 10-2000 characters; invalid requests return field-level validation errors
 - **OpenAI Fallback**: If AI is unavailable, use classification `other`, sentiment `neutral`,
-  a generic short draft response, and mark the response and metrics as fallback-based
+  a generic short draft response, and mark the response and metrics as fallback-based; AI
+  fallback does not cause HTTP 500
 
 - **Endpoint**: `GET /api/health`
 - **Request DTO**: none

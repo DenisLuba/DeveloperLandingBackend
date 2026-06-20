@@ -77,7 +77,7 @@
 
 **State Rules**:
 - Success increments email success metrics
-- Failure increments email failure metrics and returns a safe delivery failure response
+- Failure increments email failure metrics and returns a safe server error response
 
 ## MetricsSnapshot
 

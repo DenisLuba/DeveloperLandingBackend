@@ -158,16 +158,16 @@
 
 ### Tests for User Story 3
 
-- [ ] T080 [P] [US3] Create AI fallback tests in `tests/DeveloperLandingBackend.Tests/OpenAiAnalysisServiceTests.cs`; Acceptance: missing API key, timeout, provider error, quota error, and parse error return fallback results.
-- [ ] T081 [P] [US3] Create contact fallback integration tests in `tests/DeveloperLandingBackend.Tests/ContactAiFallbackWorkflowTests.cs`; Acceptance: contact flow continues through email and metrics when AI fallback is used.
+- [X] T080 [P] [US3] Create AI fallback tests in `tests/DeveloperLandingBackend.Tests/OpenAiAnalysisServiceTests.cs`; Acceptance: missing API key, timeout, provider error, quota error, and parse error return fallback results.
+- [X] T081 [P] [US3] Create contact fallback integration tests in `tests/DeveloperLandingBackend.Tests/ContactAiFallbackWorkflowTests.cs`; Acceptance: contact flow continues through email and metrics when AI fallback is used.
 
 ### Implementation for User Story 3
 
-- [ ] T082 [US3] Harden OpenAI response parsing in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: invalid JSON, missing fields, or unknown enum values trigger fallback without throwing to the controller.
-- [ ] T083 [US3] Add AI fallback metrics recording in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: fallback increments `aiFallbacks` and classification/sentiment counters.
-- [ ] T084 [US3] Add AI fallback log events in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: logs reason category without API key, prompt secrets, or provider internals.
-- [ ] T085 [US3] Surface AI fallback flag in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactResponseDto.cs`; Acceptance: response indicates fallback use while preserving a user-safe message.
-- [ ] T086 [US3] Include AI readiness in health response in `src/DeveloperLandingBackend.Application/Health/HealthService.cs`; Acceptance: missing OpenAI configuration reports degraded readiness but fallback available.
+- [X] T082 [US3] Harden OpenAI response parsing in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: invalid JSON, missing fields, or unknown enum values trigger fallback without throwing to the controller.
+- [X] T083 [US3] Add AI fallback metrics recording in `src/DeveloperLandingBackend.Application/Contacts/Services/ContactService.cs`; Acceptance: fallback increments `aiFallbacks` and classification/sentiment counters.
+- [X] T084 [US3] Add AI fallback log events in `src/DeveloperLandingBackend.Infrastructure/Ai/OpenAiAnalysisService.cs`; Acceptance: logs reason category without API key, prompt secrets, or provider internals.
+- [X] T085 [US3] Surface AI fallback flag in `src/DeveloperLandingBackend.Application/Contacts/Dtos/ContactResponseDto.cs`; Acceptance: response indicates fallback use while preserving a user-safe message.
+- [X] T086 [US3] Include AI readiness in health response in `src/DeveloperLandingBackend.Application/Health/HealthService.cs`; Acceptance: missing OpenAI configuration reports degraded readiness but fallback available.
 
 **Checkpoint**: US3 is complete when all tested AI failure modes produce fallback analysis and never break contact delivery.
 

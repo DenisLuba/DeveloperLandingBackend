@@ -29,7 +29,7 @@ public sealed class OpenAiAnalysisService : IAiAnalysisService
         var apiKey = _configuration["OpenAI:ApiKey"];
         if (string.IsNullOrWhiteSpace(apiKey))
         {
-            return Fallback(AiProviderStatus.not_configured);
+            return CreateFallback(AiProviderStatus.not_configured);
         }
 
         try
@@ -54,13 +54,13 @@ public sealed class OpenAiAnalysisService : IAiAnalysisService
 
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
             {
-                return Fallback(AiProviderStatus.quota_error);
+                return CreateFallback(AiProviderStatus.quota_error);
             }
 
             if (!response.IsSuccessStatusCode)
             {
                 _logger.LogWarning("OpenAI provider returned HTTP {StatusCode}", response.StatusCode);
-                return Fallback(AiProviderStatus.provider_error);
+                return CreateFallback(AiProviderStatus.provider_error);
             }
 
             var body = await response.Content.ReadAsStringAsync(cancellationToken);
@@ -68,49 +68,106 @@ public sealed class OpenAiAnalysisService : IAiAnalysisService
         }
         catch (TaskCanceledException)
         {
-            return Fallback(AiProviderStatus.timeout);
+            return CreateFallback(AiProviderStatus.timeout);
         }
-        catch (JsonException exception)
+        catch (JsonException)
         {
-            _logger.LogWarning(exception, "OpenAI response could not be parsed");
-            return Fallback(AiProviderStatus.parse_error);
+            return CreateFallback(AiProviderStatus.parse_error);
         }
-        catch (Exception exception)
+        catch (Exception)
         {
-            _logger.LogWarning(exception, "OpenAI provider call failed");
-            return Fallback(AiProviderStatus.provider_error);
+            return CreateFallback(AiProviderStatus.provider_error);
         }
     }
 
     private AiAnalysisResult Parse(string responseBody)
     {
         using var root = JsonDocument.Parse(responseBody);
-        var content = root.RootElement
-            .GetProperty("choices")[0]
-            .GetProperty("message")
-            .GetProperty("content")
-            .GetString();
+        if (!TryGetChatContent(root.RootElement, out var content))
+        {
+            return CreateFallback(AiProviderStatus.parse_error);
+        }
 
         if (string.IsNullOrWhiteSpace(content))
         {
-            return Fallback(AiProviderStatus.parse_error);
+            return CreateFallback(AiProviderStatus.parse_error);
         }
 
-        using var analysisDocument = JsonDocument.Parse(content);
+        using var analysisDocument = JsonDocument.Parse(TrimJsonFence(content));
         var analysis = analysisDocument.RootElement;
 
-        var classificationText = analysis.GetProperty("classification").GetString();
-        var sentimentText = analysis.GetProperty("sentiment").GetString();
-        var draftResponse = analysis.GetProperty("draftResponse").GetString();
+        if (!TryGetString(analysis, "classification", out var classificationText) ||
+            !TryGetString(analysis, "sentiment", out var sentimentText) ||
+            !TryGetString(analysis, "draftResponse", out var draftResponse))
+        {
+            return CreateFallback(AiProviderStatus.parse_error);
+        }
 
-        if (!Enum.TryParse<RequestClassification>(classificationText, out var classification) ||
-            !Enum.TryParse<Sentiment>(sentimentText, out var sentiment) ||
+        if (!Enum.TryParse<RequestClassification>(classificationText, ignoreCase: true, out var classification) ||
+            !Enum.TryParse<Sentiment>(sentimentText, ignoreCase: true, out var sentiment) ||
             string.IsNullOrWhiteSpace(draftResponse))
         {
-            return Fallback(AiProviderStatus.parse_error);
+            return CreateFallback(AiProviderStatus.parse_error);
         }
 
         return new AiAnalysisResult(classification, sentiment, draftResponse, false, AiProviderStatus.completed);
+    }
+
+    private static bool TryGetChatContent(JsonElement root, out string? content)
+    {
+        content = null;
+
+        if (!root.TryGetProperty("choices", out var choices) ||
+            choices.ValueKind != JsonValueKind.Array ||
+            choices.GetArrayLength() == 0)
+        {
+            return false;
+        }
+
+        var firstChoice = choices[0];
+        if (!firstChoice.TryGetProperty("message", out var message) ||
+            !message.TryGetProperty("content", out var contentElement) ||
+            contentElement.ValueKind != JsonValueKind.String)
+        {
+            return false;
+        }
+
+        content = contentElement.GetString();
+        return true;
+    }
+
+    private static bool TryGetString(JsonElement root, string propertyName, out string? value)
+    {
+        value = null;
+
+        if (!root.TryGetProperty(propertyName, out var property) ||
+            property.ValueKind != JsonValueKind.String)
+        {
+            return false;
+        }
+
+        value = property.GetString();
+        return true;
+    }
+
+    private static string TrimJsonFence(string content)
+    {
+        var trimmed = content.Trim();
+
+        if (!trimmed.StartsWith("```", StringComparison.Ordinal))
+        {
+            return trimmed;
+        }
+
+        var firstLineEnd = trimmed.IndexOf('\n');
+        var lastFenceStart = trimmed.LastIndexOf("```", StringComparison.Ordinal);
+
+        if (firstLineEnd < 0 || lastFenceStart <= firstLineEnd)
+        {
+            return trimmed;
+        }
+
+        return trimmed[(firstLineEnd + 1)..lastFenceStart].Trim();
     }
 
     private int GetTimeoutSeconds()
@@ -118,8 +175,10 @@ public sealed class OpenAiAnalysisService : IAiAnalysisService
         return int.TryParse(_configuration["OpenAI:TimeoutSeconds"], out var seconds) ? Math.Max(1, seconds) : 10;
     }
 
-    private static AiAnalysisResult Fallback(AiProviderStatus status)
+    private AiAnalysisResult CreateFallback(AiProviderStatus status)
     {
+        _logger.LogWarning("OpenAI fallback selected with provider status {ProviderStatus}", status);
+
         return new AiAnalysisResult(
             RequestClassification.other,
             Sentiment.neutral,

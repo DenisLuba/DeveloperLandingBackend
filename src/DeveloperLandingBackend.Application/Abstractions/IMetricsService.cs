@@ -1,3 +1,4 @@
+using DeveloperLandingBackend.Application.Metrics.Dtos;
 using DeveloperLandingBackend.Domain.Contacts;
 using DeveloperLandingBackend.Domain.Metrics;
 
@@ -16,4 +17,6 @@ public interface IMetricsService
     Task RecordEmailOutcomeAsync(EmailDeliveryResult emailDelivery, CancellationToken cancellationToken = default);
 
     Task<MetricsSnapshot> GetSnapshotAsync(CancellationToken cancellationToken = default);
+
+    Task<MetricsResponseDto> GetMetricsAsync(CancellationToken cancellationToken = default);
 }

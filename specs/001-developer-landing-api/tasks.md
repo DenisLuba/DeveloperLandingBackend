@@ -130,21 +130,21 @@
 
 ### Tests for User Story 2
 
-- [ ] T068 [P] [US2] Create metrics tests in `tests/DeveloperLandingBackend.Tests/MetricsServiceTests.cs`; Acceptance: counters increment correctly and snapshot contains no personal contact data.
-- [ ] T069 [P] [US2] Create health response tests in `tests/DeveloperLandingBackend.Tests/HealthServiceTests.cs`; Acceptance: reports healthy, degraded, and unhealthy states based on storage/email/AI readiness.
+- [X] T068 [P] [US2] Create metrics tests in `tests/DeveloperLandingBackend.Tests/MetricsServiceTests.cs`; Acceptance: counters increment correctly and snapshot contains no personal contact data.
+- [X] T069 [P] [US2] Create health response tests in `tests/DeveloperLandingBackend.Tests/HealthServiceTests.cs`; Acceptance: reports healthy, degraded, and unhealthy states based on storage/email/AI readiness.
 
 ### Implementation for User Story 2
 
-- [ ] T070 [P] [US2] Create DTO `MetricsResponseDto` in `src/DeveloperLandingBackend.Application/Metrics/Dtos/MetricsResponseDto.cs`; Acceptance: shape matches `contracts/openapi.yaml`.
-- [ ] T071 [P] [US2] Create DTO `HealthResponseDto` in `src/DeveloperLandingBackend.Application/Health/Dtos/HealthResponseDto.cs`; Acceptance: shape matches `contracts/openapi.yaml`.
-- [ ] T072 [US2] Implement metrics query method in `src/DeveloperLandingBackend.Application/Metrics/MetricsService.cs`; Acceptance: returns aggregate counters only.
-- [ ] T073 [US2] Implement health service in `src/DeveloperLandingBackend.Application/Health/HealthService.cs`; Acceptance: reports storage readiness, email configuration readiness, AI configuration readiness, and fallback availability.
-- [ ] T074 [US2] Create health abstraction in `src/DeveloperLandingBackend.Application/Abstractions/IHealthService.cs`; Acceptance: controller can retrieve health without accessing infrastructure directly.
-- [ ] T075 [US2] Implement `HealthController` in `src/DeveloperLandingBackend.Api/Controllers/HealthController.cs`; Acceptance: controller delegates to `IHealthService` and contains no readiness logic.
-- [ ] T076 [US2] Implement `MetricsController` in `src/DeveloperLandingBackend.Api/Controllers/MetricsController.cs`; Acceptance: controller delegates to `IMetricsService` and exposes no personal contact data.
-- [ ] T077 [US2] Add health-only Swagger response metadata in `src/DeveloperLandingBackend.Api/Controllers/HealthController.cs`; Acceptance: health OpenAPI response matches `contracts/openapi.yaml` and no metrics metadata is added to `HealthController`.
-- [ ] T078 [US2] Add Swagger response metadata for metrics in `src/DeveloperLandingBackend.Api/Controllers/MetricsController.cs`; Acceptance: metrics OpenAPI response matches `contracts/openapi.yaml`.
-- [ ] T079 [US2] Register health and metrics query dependencies in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: DI resolves health and metrics controllers.
+- [X] T070 [P] [US2] Create DTO `MetricsResponseDto` in `src/DeveloperLandingBackend.Application/Metrics/Dtos/MetricsResponseDto.cs`; Acceptance: shape matches `contracts/openapi.yaml`.
+- [X] T071 [P] [US2] Create DTO `HealthResponseDto` in `src/DeveloperLandingBackend.Application/Health/Dtos/HealthResponseDto.cs`; Acceptance: shape matches `contracts/openapi.yaml`.
+- [X] T072 [US2] Implement metrics query method in `src/DeveloperLandingBackend.Application/Metrics/MetricsService.cs`; Acceptance: returns aggregate counters only.
+- [X] T073 [US2] Implement health service in `src/DeveloperLandingBackend.Application/Health/HealthService.cs`; Acceptance: reports storage readiness, email configuration readiness, AI configuration readiness, and fallback availability.
+- [X] T074 [US2] Create health abstraction in `src/DeveloperLandingBackend.Application/Abstractions/IHealthService.cs`; Acceptance: controller can retrieve health without accessing infrastructure directly.
+- [X] T075 [US2] Implement `HealthController` in `src/DeveloperLandingBackend.Api/Controllers/HealthController.cs`; Acceptance: controller delegates to `IHealthService` and contains no readiness logic.
+- [X] T076 [US2] Implement `MetricsController` in `src/DeveloperLandingBackend.Api/Controllers/MetricsController.cs`; Acceptance: controller delegates to `IMetricsService` and exposes no personal contact data.
+- [X] T077 [US2] Add health-only Swagger response metadata in `src/DeveloperLandingBackend.Api/Controllers/HealthController.cs`; Acceptance: health OpenAPI response matches `contracts/openapi.yaml` and no metrics metadata is added to `HealthController`.
+- [X] T078 [US2] Add Swagger response metadata for metrics in `src/DeveloperLandingBackend.Api/Controllers/MetricsController.cs`; Acceptance: metrics OpenAPI response matches `contracts/openapi.yaml`.
+- [X] T079 [US2] Register health and metrics query dependencies in `src/DeveloperLandingBackend.Api/Program.cs`; Acceptance: DI resolves health and metrics controllers.
 
 **Checkpoint**: US2 is complete when health and metrics endpoints work independently, metrics expose only aggregate data, and controller logic remains thin.
 

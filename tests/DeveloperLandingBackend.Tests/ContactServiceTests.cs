@@ -1,6 +1,7 @@
 using DeveloperLandingBackend.Application.Abstractions;
 using DeveloperLandingBackend.Application.Contacts.Dtos;
 using DeveloperLandingBackend.Application.Contacts.Services;
+using DeveloperLandingBackend.Application.Metrics.Dtos;
 using DeveloperLandingBackend.Application.RateLimiting;
 using DeveloperLandingBackend.Domain.Contacts;
 using FluentValidation;
@@ -194,6 +195,20 @@ public sealed class ContactServiceTests
         public Task<DeveloperLandingBackend.Domain.Metrics.MetricsSnapshot> GetSnapshotAsync(CancellationToken cancellationToken = default)
         {
             return Task.FromResult(new DeveloperLandingBackend.Domain.Metrics.MetricsSnapshot());
+        }
+
+        public Task<MetricsResponseDto> GetMetricsAsync(CancellationToken cancellationToken = default)
+        {
+            return Task.FromResult(new MetricsResponseDto(
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                new Dictionary<string, long>(),
+                new Dictionary<string, long>(),
+                DateTimeOffset.UtcNow));
         }
     }
 }

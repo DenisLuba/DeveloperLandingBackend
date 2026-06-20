@@ -1,6 +1,7 @@
 using DeveloperLandingBackend.Application.Abstractions;
 using DeveloperLandingBackend.Application.Common.Options;
 using DeveloperLandingBackend.Application.Contacts.Services;
+using DeveloperLandingBackend.Application.Health;
 using DeveloperLandingBackend.Application.Metrics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<IContactService, ContactService>();
         services.AddScoped<IRateLimitService, RateLimitService>();
         services.AddScoped<IMetricsService, MetricsService>();
+        services.AddScoped<IHealthService, HealthService>();
 
         return services;
     }

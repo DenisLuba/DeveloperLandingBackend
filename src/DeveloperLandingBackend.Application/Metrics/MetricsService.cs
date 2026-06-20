@@ -1,4 +1,5 @@
 using DeveloperLandingBackend.Application.Abstractions;
+using DeveloperLandingBackend.Application.Metrics.Dtos;
 using DeveloperLandingBackend.Domain.Contacts;
 using DeveloperLandingBackend.Domain.Metrics;
 
@@ -70,6 +71,22 @@ public sealed class MetricsService : IMetricsService
     public Task<MetricsSnapshot> GetSnapshotAsync(CancellationToken cancellationToken = default)
     {
         return _repository.LoadAsync(cancellationToken);
+    }
+
+    public async Task<MetricsResponseDto> GetMetricsAsync(CancellationToken cancellationToken = default)
+    {
+        var snapshot = await _repository.LoadAsync(cancellationToken);
+
+        return new MetricsResponseDto(
+            snapshot.AcceptedRequests,
+            snapshot.ValidationFailures,
+            snapshot.RateLimitedRequests,
+            snapshot.AiFallbacks,
+            snapshot.EmailSuccesses,
+            snapshot.EmailFailures,
+            snapshot.Classifications.ToDictionary(item => item.Key.ToString(), item => item.Value),
+            snapshot.Sentiments.ToDictionary(item => item.Key.ToString(), item => item.Value),
+            snapshot.LastUpdatedUtc);
     }
 
     private static void Increment<TKey>(IDictionary<TKey, long> counters, TKey key)

@@ -92,16 +92,30 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: API endpoints MUST define request and response DTOs with validation outcomes
+- **FR-007**: API behavior MUST be represented in Swagger/OpenAPI with expected response codes
+- **FR-008**: Configuration values and secrets MUST come from environment variables, user secrets,
+  or an equivalent secret store
+- **FR-009**: OpenAI-backed behavior, if present, MUST define graceful fallback behavior for
+  missing configuration, provider failures, timeouts, and quota errors
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-010**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
+- **FR-011**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+### API Contracts *(mandatory for backend features)*
+
+- **Endpoint**: [HTTP method and route]
+- **Request DTO**: [DTO name and key fields]
+- **Response DTO**: [DTO name and key fields]
+- **Validation**: [Required fields, ranges, formats, and failure response]
+- **OpenAI Fallback**: [If applicable, expected behavior when AI provider is unavailable]
 
 ## Success Criteria *(mandatory)*
 

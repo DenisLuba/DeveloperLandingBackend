@@ -21,10 +21,12 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Backend Web API**: `src/[Project].WebApi/`, `src/[Project].Application/`,
+  `src/[Project].Infrastructure/`, optional `src/[Project].Domain/`
+- **Tests**: `tests/[Project].Application.Tests/`, `tests/[Project].Infrastructure.Tests/`,
+  `tests/[Project].WebApi.Tests/`
+- Paths shown below assume the constitution's ASP.NET Core layered backend structure -
+  adjust only when plan.md documents an approved deviation
 
 <!--
   ============================================================================
@@ -49,9 +51,9 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create or verify ASP.NET Core layered project structure per implementation plan
+- [ ] T002 Initialize C# project dependencies for ASP.NET Core Web API, Serilog, and Swagger/OpenAPI
+- [ ] T003 [P] Configure formatting and static analysis tools
 
 ---
 
@@ -63,12 +65,14 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Setup database schema and migrations framework if persistence is required
+- [ ] T005 [P] Implement authentication/authorization framework if required
+- [ ] T006 [P] Setup ASP.NET Core routing, middleware, and controller conventions
+- [ ] T007 Create shared DTO, validation, and error response patterns
+- [ ] T008 Configure Serilog structured file logging
+- [ ] T009 Configure Swagger/OpenAPI generation
+- [ ] T010 Setup environment variable/user secrets configuration management
+- [ ] T011 Create OpenAI integration abstraction and fallback policy if AI is in scope
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -84,17 +88,19 @@ Examples of foundational tasks (adjust based on your project):
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T012 [P] [US1] Contract/API test for [endpoint] in tests/[Project].WebApi.Tests/[Name]Tests.cs
+- [ ] T013 [P] [US1] Application service test for [user journey] in tests/[Project].Application.Tests/[Name]Tests.cs
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T014 [P] [US1] Create request/response DTOs in src/[Project].Application/[Feature]/Dtos/
+- [ ] T015 [P] [US1] Create validation rules in src/[Project].Application/[Feature]/Validation/
+- [ ] T016 [US1] Implement [ApplicationService] in src/[Project].Application/[Feature]/
+- [ ] T017 [US1] Implement repository/handler in src/[Project].Infrastructure/[Feature]/ if needed
+- [ ] T018 [US1] Implement controller endpoint in src/[Project].WebApi/Controllers/
+- [ ] T019 [US1] Add Swagger/OpenAPI metadata and response codes
+- [ ] T020 [US1] Add Serilog events for user story 1 operations and failures
+- [ ] T021 [US1] Add OpenAI fallback behavior if this story uses AI
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -108,15 +114,17 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T022 [P] [US2] Contract/API test for [endpoint] in tests/[Project].WebApi.Tests/[Name]Tests.cs
+- [ ] T023 [P] [US2] Application service test for [user journey] in tests/[Project].Application.Tests/[Name]Tests.cs
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T024 [P] [US2] Create request/response DTOs in src/[Project].Application/[Feature]/Dtos/
+- [ ] T025 [P] [US2] Create validation rules in src/[Project].Application/[Feature]/Validation/
+- [ ] T026 [US2] Implement [ApplicationService] in src/[Project].Application/[Feature]/
+- [ ] T027 [US2] Implement repository/handler in src/[Project].Infrastructure/[Feature]/ if needed
+- [ ] T028 [US2] Implement controller endpoint in src/[Project].WebApi/Controllers/
+- [ ] T029 [US2] Update Swagger/OpenAPI and Serilog coverage
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -130,14 +138,17 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T030 [P] [US3] Contract/API test for [endpoint] in tests/[Project].WebApi.Tests/[Name]Tests.cs
+- [ ] T031 [P] [US3] Application service test for [user journey] in tests/[Project].Application.Tests/[Name]Tests.cs
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T032 [P] [US3] Create request/response DTOs in src/[Project].Application/[Feature]/Dtos/
+- [ ] T033 [P] [US3] Create validation rules in src/[Project].Application/[Feature]/Validation/
+- [ ] T034 [US3] Implement [ApplicationService] in src/[Project].Application/[Feature]/
+- [ ] T035 [US3] Implement repository/handler in src/[Project].Infrastructure/[Feature]/ if needed
+- [ ] T036 [US3] Implement controller endpoint in src/[Project].WebApi/Controllers/
+- [ ] T037 [US3] Update Swagger/OpenAPI and Serilog coverage
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -156,6 +167,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX Performance optimization across all stories
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
 - [ ] TXXX Security hardening
+- [ ] TXXX Verify no secrets are committed and all sensitive settings use environment variables or user secrets
+- [ ] TXXX Verify controllers contain no business logic
+- [ ] TXXX Verify OpenAI fallback behavior if AI is in scope
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -180,8 +194,9 @@ Examples of foundational tasks (adjust based on your project):
 ### Within Each User Story
 
 - Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
+- DTOs and validation before services
+- Application services before infrastructure/controller wiring
+- Infrastructure repositories/handlers before endpoints that depend on them
 - Core implementation before integration
 - Story complete before moving to next priority
 

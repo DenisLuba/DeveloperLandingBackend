@@ -18,17 +18,17 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Language/Version**: C# / ASP.NET Core Web API [version or NEEDS CLARIFICATION]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Primary Dependencies**: ASP.NET Core, Serilog, Swagger/OpenAPI [plus feature dependencies]
 
 **Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: [e.g., dotnet test, xUnit/NUnit/MSTest or NEEDS CLARIFICATION]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Target Platform**: Backend Web API runtime [deployment target or NEEDS CLARIFICATION]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: Backend web service
 
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 
@@ -40,7 +40,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Backend-first: Does the plan prioritize ASP.NET Core Web API behavior before any client/UI work?
+- Layering: Are responsibilities assigned to Controllers -> Application Services -> Infrastructure
+  Repositories/Handlers, with business logic kept out of controllers?
+- DTOs/validation: Are request/response DTOs and validation outcomes identified for each endpoint?
+- Observability/API docs: Does the plan include Serilog file logging and Swagger/OpenAPI updates?
+- Configuration/secrets: Are secrets sourced from environment variables, user secrets, or a secret store?
+- OpenAI resilience: If AI is involved, is integration isolated with graceful fallback for missing
+  config, provider failures, timeouts, and quota errors?
 
 ## Project Structure
 
@@ -65,39 +72,16 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── [Project].WebApi/              # Controllers, middleware, Swagger, configuration bootstrap
+├── [Project].Application/         # Application services, DTOs, validation, interfaces
+├── [Project].Infrastructure/      # Repositories, handlers, external integrations, OpenAI client
+└── [Project].Domain/              # Domain models/rules when needed
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+├── [Project].Application.Tests/
+├── [Project].Infrastructure.Tests/
+└── [Project].WebApi.Tests/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

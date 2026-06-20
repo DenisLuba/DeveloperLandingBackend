@@ -1,50 +1,103 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles:
+- template placeholders -> Backend-First ASP.NET Core API; Layered Architecture;
+  DTO Contracts and Validation; Observability and API Discoverability; Secure
+  Configuration and AI Resilience
+Added sections: Backend Constraints; Development Workflow
+Removed sections: none
+Templates requiring updates:
+- .specify/templates/plan-template.md: ✅ updated
+- .specify/templates/spec-template.md: ✅ updated
+- .specify/templates/tasks-template.md: ✅ updated
+- .specify/templates/commands/*.md: ⚠ pending (directory not present)
+Follow-up TODOs: none
+-->
+# DeveloperLandingBackend Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Backend-First ASP.NET Core API
+All implementation MUST prioritize the backend service surface before any client or UI work.
+Production code MUST be written in C# on ASP.NET Core Web API unless a plan explicitly
+documents a narrower non-production artifact. Every feature MUST expose behavior through
+HTTP API contracts appropriate for Swagger/OpenAPI.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: The project is a backend service; API behavior is the product boundary.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Layered Architecture
+Code MUST follow the Controllers -> Application Services -> Infrastructure
+Repositories/Handlers flow. Controllers MUST remain thin: request binding, authorization
+handoff, DTO validation handoff, response mapping, and status-code selection only.
+Business rules, orchestration, persistence access, external service calls, and AI prompts
+MUST live outside controllers in application or infrastructure layers.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Clear layer ownership keeps business behavior testable and prevents HTTP concerns
+from spreading through the domain.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. DTO Contracts and Validation
+All inbound and outbound API data MUST use DTOs rather than exposing persistence models or
+internal service types. Inbound DTOs MUST have explicit validation rules, and invalid input
+MUST produce deterministic API errors. Feature specs MUST identify request/response DTOs and
+validation outcomes for every endpoint they introduce or change.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: DTO boundaries protect internal models and make API behavior stable for clients.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Observability and API Discoverability
+The application MUST use Serilog for structured file logging of operationally meaningful
+events and failures. New API endpoints MUST be represented in Swagger/OpenAPI with accurate
+schemas and response codes. Error handling MUST preserve useful logs while returning safe
+client-facing messages.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: File logs support diagnosis in local and deployed environments, and OpenAPI keeps
+the backend contract inspectable.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Secure Configuration and AI Resilience
+Configuration secrets, credentials, API keys, and deployment-specific values MUST come from
+environment variables, user secrets, or an equivalent secret store; they MUST NOT be committed.
+OpenAI integration MUST be isolated behind application or infrastructure abstractions and
+MUST provide graceful fallback behavior for missing configuration, provider failures, timeouts,
+or quota errors.
+
+Rationale: Secret hygiene is mandatory, and AI features must degrade predictably instead of
+breaking core backend workflows.
+
+## Backend Constraints
+
+The default project shape is an ASP.NET Core Web API with layered folders or projects that
+separate controllers, application services, DTOs, validation, infrastructure repositories,
+infrastructure handlers, configuration, and logging setup. Any plan that deviates from this
+shape MUST record the reason in Complexity Tracking.
+
+Persistence and external integrations MUST be accessed through infrastructure repositories
+or handlers, not directly from controllers. OpenAI-specific code MUST be replaceable or
+disableable without changing controller code. Swagger/OpenAPI and Serilog file logging are
+baseline capabilities for runnable backend features.
+
+## Development Workflow
+
+Feature specifications MUST describe API behavior in user-visible terms and call out DTOs,
+validation rules, failure modes, configuration requirements, and OpenAI fallback behavior
+when applicable. Implementation plans MUST pass the Constitution Check before research and
+again after design.
+
+Tasks MUST be organized so backend foundation work happens before user-story implementation:
+project/layer setup, configuration, logging, Swagger/OpenAPI, DTOs, validation, application
+services, infrastructure handlers/repositories, and controller wiring. Reviews MUST reject
+business logic in controllers, committed secrets, missing validation, missing OpenAPI updates,
+and AI integrations without graceful fallback.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting project practices and templates. Amendments MUST
+update this file, include a Sync Impact Report, and propagate changes to affected Spec Kit
+templates or document pending follow-up. Versioning follows semantic versioning: MAJOR for
+incompatible principle removals or redefinitions, MINOR for added principles or materially
+expanded governance, and PATCH for clarifications that do not change obligations.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Compliance review is required for every feature plan and code review. Any exception MUST be
+documented in the plan's Complexity Tracking table with the reason and rejected simpler
+alternative.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-20 | **Last Amended**: 2026-06-20

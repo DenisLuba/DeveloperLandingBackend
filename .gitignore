@@ -6,14 +6,48 @@ packages/
 *.userosscache
 *.sln.docstates
 
+# Runtime state and generated files
 logs/
+*.log
 data/
 metrics.json
 rate-limit.json
 
+# Local environment and secrets
 .env
 .env.*
 !.env.example
+*.secret
+*.secrets
+secrets.json
+secrets.*.json
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.*.local.json
+appsettings.Secrets.json
+appsettings.*.Secrets.json
+appsettings.*.secrets.json
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+
+# Speckit / planning workspace artifacts
+.specify/
+.agents/
+specs/
+AGENTS.md
+
+# Local AI assistant workspace artifacts
+.codex/
+.openai/
+.aider*
+.claude/
+.continue/
+.cursor/
+.windsurf/
+.specstory/
 
 .vs/
 .vscode/
